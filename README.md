@@ -1,146 +1,140 @@
-<p align="center"><img src="tools/art/ymirstation-logo.png" width="200" alt="YmirStation logo"></p>
+<p align="center"><img src="systems/pce/art/turbostation-logo.png" width="240" alt="TurboStation logo"></p>
 
-# YmirStation-PS5
+# TurboStation-PS5
 
-**Sega Saturn emulation for jailbroken PS5**, by JJBurtenshaw.
+**PC Engine / TurboGrafx-16 emulation for jailbroken PS5**, by JJBurtenshaw: HuCards, the CD-ROM² (Super CD-ROM² and
+Arcade CD-ROM² too) and the SuperGrafx.
 
-YmirStation runs [Ymir](https://github.com/ymir-emu/Ymir), the Sega Saturn emulator by StrikerX3, inside the interface
-of [SwanStationPS5](https://github.com/darkxex/SwanStationPS5) by AngelXex, reworked for the Saturn. How Ymir runs on the
-PS5 follows [YmirPS5](https://github.com/Wamphyre/YmirPS5) by Wamphyre, and YmirStation reads YmirPS5's game, BIOS and
-settings folders, so an existing YmirPS5 setup shows up as it is.
+TurboStation runs [Geargrafx](https://github.com/drhelius/Geargrafx), the PC Engine emulator by Ignacio Sanchez,
+inside the interface of [SwanStationPS5](https://github.com/darkxex/SwanStationPS5) by AngelXex, reworked for the PC
+Engine.
 
 <p align="center">
-  <img src="docs/screenshots/shelf.jpg" width="49%" alt="The shelf: Saturn cases in 3D, Virtua Fighter 2 in front">
-  <img src="docs/screenshots/virtua-gun.jpg" width="49%" alt="A light-gun game with the Virtua Gun's crosshair">
+  <img src="systems/pce/docs/screenshots/shelf.jpg" width="49%" alt="The shelf: Bonk's Adventure in front, in the TurboGrafx theme">
+  <img src="systems/pce/docs/screenshots/game-menu.jpg" width="49%" alt="The game menu over Akumajou Dracula X, with its save state slots">
 </p>
 
 ## Accuracy first
 
-YmirStation is built to play Saturn games as the console does:
+TurboStation is built to play games as the consoles do:
 
-- **The hardware, emulated**: [Ymir](https://github.com/ymir-emu/Ymir) runs the Saturn's two SH-2 CPUs (with their
-  cache, for the games that rely on it: Settings > System), its two video chips, its sound and its CD drive, from your
-  own BIOS.
-- **Each game at its own pace**: every frame is shown when the game's own clock says, at the Saturn's refresh rate, not
-  rounded to the TV's. On a TV with VRR the TV follows the game, so no frame is dropped or shown twice.
-- **The CD at its real speed** by default (2x; Settings > System offers faster), as games timed their loading and
-  streaming for.
-- **Fixes to Ymir's emulation**, found while testing games: `tools/ymir-mainline-fixes.patch` (the CD drive finding
-  the last sector of each track, where seeks and CD audio failed).
+- **A very accurate emulator**: [Geargrafx](https://github.com/drhelius/Geargrafx), whose author describes it as very
+  accurate, supporting the entire HuCard catalogue, with the CD-ROM², Super CD-ROM², Arcade CD-ROM² and SuperGrafx.
+- **The real System Card**: CD games start from your own dump of the System Card they were made for (System Card 3
+  for Super CD-ROM², the Games Express card for its games), found by its checksum, as on the hardware.
+- **Each game at its own pace**: every frame is shown when the game's own clock says, at the PC Engine's refresh rate,
+  not rounded to the TV's. On a TV with VRR the TV follows the game, so no frame is dropped or shown twice.
 
 ## Highlights
 
-- **A shelf of Saturn cases** in 3D: tall North American cases and square Japanese and European ones, or every game in one
-  size. Covers, title screens and gameplay pictures download by themselves.
-- **Saturn controllers**: the Control Pad, the 3D Control Pad (the left stick, and the triggers as its analog L and R),
-  the Virtua Gun (aim by pointing the DualSense, with a crosshair) and the Arcade Racer. **Automatic** picks the one
-  the game's disc says it works with: the Virtua Gun for light-gun games, the 3D Control Pad for games that take it.
-- **Cartridges**: RAM cartridges (1 and 4 MB, and the 6 MB development cartridge the Heart of Darkness prototype
-  needs), the backup memory cartridge, and the ROM cartridges of The King of Fighters '95 and Ultraman, chosen by game
-  from Ymir's game database.
-- **Multi-disc games** as one game (an `.m3u` playlist, or a game's discs in its folder), with discs changed from the
-  game menu.
-- **Saves**: each game has its own Saturn backup memory (or one shared memory, as on a real Saturn). The Saves screen
-  lists them, exports and imports `.bup` files, and copies, moves or deletes saves, several at a time.
+- **A shelf of jewel cases** in 3D. A HuCard game's case opens on a HuCard, a CD game's on its disc. Covers, title
+  screens and gameplay pictures download by themselves, the Japanese cover for a Japanese game.
+- **HuCards, CDs and the SuperGrafx**: the console, the CD unit and the System Card each game needs are chosen by
+  themselves. The shelf sorts games by region, and the SuperGrafx's into a tab of their own.
+- **System Cards found by their contents**: put your dumps in the BIOS folder under any name, and each CD game gets
+  the right one (System Card 3 for Super CD-ROM² and Arcade games, the Games Express card for its games), or the one
+  you set for a game.
+- **Controllers**: the two-button pad with **turbo buttons** (Square and Triangle, at a rate you choose), the Avenue
+  Pad 6 for the six-button games, and the **Turbo Tap** for up to 4 players.
+- **Saves**: each game's backup memory (the CD-ROM²'s and the Tennokoe's) in its own `.sav` file. The Saves screen lists
+  them, exports and imports them, and deletes them.
 - **Save states**, fast forward, screenshots, a speedrun timer, per-game settings, profiles and play time.
-- **Games on an NFS server**, on USB drives and extended storage, as well as on the console.
+- **Games on NFS servers** (several shares: your HuCards in one, your CDs in another), on USB drives and extended
+  storage, as well as on the console.
 - In English, French, Portuguese, Spanish and Japanese.
 
 ## Also in the app
 
 - **Built for NFS shares**: games play straight from a NAS or PC on your network; a disc is read ahead into the
   console's memory as you play, so a game that jumps across its disc doesn't stutter (Settings > System).
-- **Your scraped art**: covers, screenshots, title screens and disc scans already scraped with Skraper, Skyscraper,
+- **Your scraped art**: covers, screenshots, title screens and disc and cartridge scans already scraped with Skraper, Skyscraper,
   ES-DE or RetroArch, beside your games, are used before anything downloaded (Settings > Library > Use scraped art
   beside games).
-- **Eight themes**: the Saturn's own four (Saturn, Saturn Grey, Dusk and Granite) and Arcade, Bubblegum, Midnight and
-  Terminal, each with its own colours, fonts and shelf.
+- **Zipped HuCards and System Card packs**: a zipped HuCard plays as it is, and a zip in the BIOS folder counts as
+  the files in it.
+- **Eight themes**: TurboStation's own four (TurboGrafx, from the TurboGrafx-16 and TurboGrafx-CD boxes; PC Engine,
+  from the PC Engine's white box; Dawn and Slate) and Arcade, Bubblegum, Midnight and Terminal, each with its own
+  colours, fonts and shelf.
 
 More detail: [`docs/FEATURES.md`](docs/FEATURES.md).
 
 ## What you need
 
 - **A jailbroken PS5** with [etaHEN](https://github.com/etaHEN/etaHEN) and kstuff loaded.
-- **[ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus)**, loaded at every boot: it puts YmirStation on the
-  home screen from `/data/homebrew/PPSA98642/`.
+- **[ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus)**, loaded at every boot: it puts TurboStation on the
+  home screen from `/data/homebrew/PPSA98643/`.
 - **An FTP client**, such as etaHEN's FTP server on port 2121 with FileZilla.
-- **Your own Saturn BIOS**, dumped from your own console (512 KB). YmirStation can't start games without one.
-- **Your own games**, dumped from discs you own. **CHD is recommended** (`.chd`); `.cue`/`.bin`, `.iso` and `.m3u`
-  playlists work too.
+- **Your own games**, dumped from HuCards and discs you own: HuCards as `.pce` (SuperGrafx cards as `.sgx`), zipped or
+  not, CDs as `.chd` (recommended) or `.cue`/`.bin`, and `.m3u` playlists. (CD games in zips aren't supported: use CHD.)
+- **For CD games, your own System Card**, dumped from your own card (System Card 3, `syscard3.pce`, plays nearly every
+  CD game). HuCards need none.
 
-> **No BIOS, games or other copyrighted data are included with YmirStation, and none will be provided.**
+> **No BIOS, games or other copyrighted data are included with TurboStation, and none will be provided.**
 
 ## BIOS files
 
-Put them in `/data/YmirStation/bios/` under any names: YmirStation knows each one by its CRC-32 (the checksums MAME
-lists), shows what it is in Settings > System > BIOS, and gives Japanese games a Japanese BIOS and the others an overseas one.
-With several, Settings > System > Saturn BIOS (Japan / other regions) chooses; Automatic takes the newest. A `.zip` there counts as the files in it: a BIOS pack can go in as it is, zipped.
+Put them in `/data/TurboStation/bios/` under any names: TurboStation knows each card by its CRC-32 (Geargrafx's
+list) and puts in the one each CD game needs. HuCards need none. A `.zip` there counts as the files in it: a BIOS pack can go in as it is, zipped.
 
-| | File | Size | Known dumps (CRC-32) |
+| | Card | Size | Known dumps (CRC-32) |
 |---|---|---|---|
-| **Required** (one at least) | Saturn BIOS, Japan | 512 KB | v1.01 `224B752C`, v1.003 `B3C63C25`, v1.00 `2ABA43C2` |
-| | Saturn BIOS, overseas (North America, Europe, Asia) | 512 KB | v1.01a `4AFCF0FA`, v1.00a `F90F0089` |
-| Optional | V-Saturn, Hi-Saturn BIOS (used after a Saturn's) | 512 KB | V-Saturn `E4D61811`, Hi-Saturn v1.02 `3408DBF4`, v1.01 `721E1B60` |
-| Optional | ROM cartridge of The King of Fighters '95 | 2 MB | `mpr-18811-mx.ic1`, `90412E10` |
-| Optional | ROM cartridge of Ultraman: Hikari no Kyojin Densetsu | 2 MB | `mpr-19367-mx.ic1`, `B9644B52` |
+| **Required** for CD games | Super CD-ROM System 3.0 (Japan) or Super System Card 3.0 (USA) | 256 KB | Japan `6D9A73EF` (NuFont `0ECEA1F3`), USA `2B5B75FE` |
+| Optional | CD-ROM System 2.1 / 2.0, System Card 2.0 (USA), CD-ROM System 1.0 | 256 KB | 2.1 `283B74E0`, 2.0 `52520BC6`, 2.0 USA `FF2A5EC3`, 1.0 `3F9F95A4` |
+| Optional | Games Express card (for the Games Express games) | 32 KB | `51A12D90`, `16AAF05A` |
 
-One BIOS is enough to start games; a Japanese one and an overseas one give each game the BIOS of the console it was
-made for. A file that isn't a known dump is still used (after the known ones), and Settings > System says "not a known
-dump".
+System Card 3 plays nearly every CD game, Super CD-ROM² and Arcade CD-ROM² ones included (Arcade games also need the
+Arcade Card, which is emulated). The older cards are for a game set to one in Settings > System > System Card.
 
 ## Getting started
 
-1. **Download** `YmirStation-PS5-v<version>.zip` (for example `YmirStation-PS5-v1.0.0.zip`) from the
-   [latest release](../../releases/latest) and extract it: it holds the `PPSA98642` folder.
-2. **Install the app**: copy the `PPSA98642` folder to `/data/homebrew/` over FTP, then set its permissions to `777`
+1. **Download** `TurboStation-PS5-v<version>.zip` (for example `TurboStation-PS5-v1.0.0.zip`) from the
+   [latest release](../../releases/latest) and extract it: it holds the `PPSA98643` folder.
+2. **Install the app**: copy the `PPSA98643` folder to `/data/homebrew/` over FTP, then set its permissions to `777`
    (in FileZilla: right-click the folder → *File permissions* → `777`, recurse into subdirectories). Without this, the PS5
    says *"Can't start the game or app"* (CE-107750-0).
-3. **Restart ShadowMountPlus** (or the console). YmirStation appears on the home screen.
-4. **Start YmirStation once.** It creates its folders in `/data/YmirStation/`.
-5. **Add your BIOS** to `/data/YmirStation/bios/`, directly in the folder. Any name works: `saturn_bios.bin`,
-   `sega_101.bin` and `mpr-17933.bin` are looked for first, then any file of exactly 512 KB.
-6. **Add your games** to `/data/YmirStation/games/`, all together or in folders of your own: every `.chd`, `.cue` and
-   `.m3u` is a game, and the discs of a game on several, named `(Disc 1)`, `(Disc 2)`..., are put together as one:
+3. **Restart ShadowMountPlus** (or the console). TurboStation appears on the home screen.
+4. **Start TurboStation once.** It creates its folders in `/data/TurboStation/`.
+5. **Add your System Card** (for CD games) to `/data/TurboStation/bios/`, directly in the folder, under any name: they
+   are recognised by their contents. Add the Games Express card there too if you have its games.
+6. **Add your games** to `/data/TurboStation/games/`, all together or in folders of your own (HuCards in one, CDs
+   in another): every `.pce`, `.sgx`, `.chd`, `.cue` and `.m3u` file is a game, and the discs of a game on several,
+   named `(Disc 1)`, `(Disc 2)`..., are put together as one:
    ```text
-   /data/YmirStation/games/NiGHTS into Dreams (USA).chd
-   /data/YmirStation/games/Panzer Dragoon Saga (USA) (Disc 1).chd ... (Disc 4).chd    one game, four discs
-   /data/YmirStation/games/Sega Rally Championship (USA).cue                          and its .bin tracks
+   /data/TurboStation/games/Bonk's Adventure (USA).pce
+   /data/TurboStation/games/Ys Book I & II (USA).chd
+   /data/TurboStation/games/Gate of Thunder (USA).cue        and its .bin tracks
    ```
-7. **Restart YmirStation.** Covers download, then the shelf opens with your games.
+7. **Restart TurboStation.** Covers download, then the shelf opens with your games.
 
 ### Folders
 
 ```text
-/data/homebrew/PPSA98642/     the app
-/data/YmirStation/
+/data/homebrew/PPSA98643/     the app
+/data/TurboStation/
 ├── games/                    your games, all together or in folders of your own
-├── bios/                     your Saturn BIOS, and the ROM cartridge dumps of The King of Fighters '95 and Ultraman
-│                             (2 MB each, any name; mpr-18811-mx.ic1 and mpr-19367-mx.ic1 in MAME's sets)
-├── saves/                    the Saturn's backup memory: backup/<product number>.bup per game, ymir_internal.bup shared
-├── saves-export/             saves exported from the Saves screen (.bup)
-├── import/                   .bup saves to import
+├── bios/                     your System Cards (any name), and gexpress.pce for the Games Express games
+├── saves/                    each game's backup memory: <game file's name>.sav
+├── saves-export/             saves exported from the Saves screen (.sav)
+├── import/                   .sav saves to import
 ├── states/                   save states
 ├── covers/                   your own cover images, and the downloaded ones
 ├── logs/                     the session log (send it with bug reports)
-└── YmirStation.ini           settings
+└── TurboStation.ini          settings
 ```
 
-Also read: `/data/YmirPS5/games/` and `/data/YmirPS5/bios/` (YmirPS5's), and on USB drives and extended storage
-(`/mnt/usb0` to `/mnt/usb7`, `/mnt/ext0`, `/mnt/ext1`) a `YmirStation/games/` or `YmirPS5/games/` folder.
+Also read: on USB drives and extended storage (`/mnt/usb0` to `/mnt/usb7`, `/mnt/ext0`, `/mnt/ext1`) a `pce/` folder
+(Settings > System > Games folder on drives), and the NFS shares of Settings > System > NFS shares.
 
 ## Controls
 
-| DualSense | Saturn |
+| DualSense | PC Engine |
 |---|---|
-| Cross, Circle, R1 | A, B, C |
-| Square, Triangle, L1 | X, Y, Z |
-| L2, R2 | L, R (on the 3D Control Pad: analog) |
-| Options | Start |
-| D-pad (and the left stick on the Control Pad) | D-pad |
-| Left stick | the 3D Control Pad's stick, the Arcade Racer's wheel |
-
-**Virtua Gun:** point the DualSense at the screen to aim (motion sensor), R2 fires, L2 reloads, R3 re-centres the aim,
-Options is Start.
+| Circle, Cross | I, II |
+| Square, Triangle | with Turbo buttons on: turbo II, turbo I; on the six-button pad: III, IV |
+| L1, R1 | the six-button pad's V, VI |
+| Options | Run |
+| Touchpad (pressed alone) | Select |
+| D-pad (and the left stick, if Left stick as D-pad is on) | D-pad |
 
 **During a game**, hold the touchpad and press: R2 fast forward, Square screenshot, Triangle start/pause the timer, Circle
 reset it. The game menu (save states, discs, settings) opens with the buttons chosen in Settings > Controls > Game menu:
@@ -148,23 +142,25 @@ touchpad + R3, L3 + R3 or Options + touchpad.
 
 ## Settings worth knowing
 
-- **Settings > System > Emulation**: region (Auto follows the disc; Europe runs at 50 Hz), CD read speed (2x is the
-  real one), cartridge, backup memory (per game or shared), SH-2 cache emulation (for the few games that need it).
-- **Settings > Graphics**: the Saturn's video options, deinterlacing and transparent meshes.
-- **Settings > Controls**: each player's controller (Automatic by default), the Virtua Gun's crosshair (its style, colour and size), adaptive triggers
-  (on: the Virtua Gun's trigger clicks; off: the triggers move freely).
+- **Settings > System > Emulation**: the console (Automatic, PC Engine, SuperGrafx, TurboGrafx-16), the CD unit
+  (Automatic, CD-ROM², Super CD-ROM², Arcade CD-ROM²), the System Card (Automatic, or one card for a game that wants an
+  older one) and No sprite limit (no flicker).
+- **Settings > Controls**: the six-button pad, the turbo buttons and their rate, the Turbo Tap, the left stick as a
+  D-pad.
+- **Settings > System > NFS shares**: the list of your NFS shares, to add, change or remove one.
+- **Settings > Library**: Background (the theme's own, or the cover's colours), the launch animation.
 - **Per game**: press the left and right triggers at the top of Settings to change a setting for one game only.
 
 ## Known limitations
 
 - No real discs: USB disc drives aren't supported. CHD images are the way to play.
 - No RetroAchievements, cheats, rewind or run-ahead yet.
-- Save states belong to the Ymir version that made them: states from YmirPS5, or from another YmirStation version, may
-  not load. Saturn saves (the backup memory) always carry over.
-- The game information shows a game's serial, region, play time and discs; Saturn game lists don't have its genre,
-  release date or players.
-- Some games need a particular setting (SH-2 cache emulation, a RAM cartridge): Ymir's game database sets these for the
-  games it knows.
+- Save states belong to the Geargrafx version that made them: states from another TurboStation version may not load.
+  Saves (the backup memory) always carry over.
+- Each game has its own backup memory, where a real CD-ROM² has one for every game: a game that reads another game's
+  save (a sequel picking up its predecessor's) won't find it.
+- PC Engine games have no serials: a game's region comes from its file name (No-Intro's `(USA)`, `(Japan)` or TOSEC's
+  `(US)`, `(JP)`), and the game information has no genre, release date or players.
 
 ## Building from source
 
@@ -172,35 +168,38 @@ On Linux or WSL (Ubuntu 24.04):
 
 ```bash
 sudo apt install clang-18 lld-18 llvm-18 make ninja-build ccache pkg-config python3 python3-venv tar unzip wget curl cmake
-# Ymir, at the commit this release was tested on
-git clone --recursive https://github.com/ymir-emu/Ymir.git ~/Ymir
-git -C ~/Ymir checkout 54e7e6ab && git -C ~/Ymir submodule update --init --recursive
-# YmirStation
-git clone <this repository> YmirStation && cd YmirStation
+# Geargrafx, at the release this one was tested on
+git clone https://github.com/drhelius/Geargrafx.git ~/Geargrafx && git -C ~/Geargrafx checkout 1.8.9
+# TurboStation
+git clone <this repository> TurboStation && cd TurboStation
 git submodule update --init --recursive third_party/rcheevos
 git submodule update --init third_party/swanstation      # its libretro headers
-python3 tools/make-art-index.py --saturn                 # optional: the cover lists
-YMIR_SOURCE=~/Ymir make                                  # -> dist/PPSA98642/, its zip, and YmirStation-PS5-v<version>.zip
+python3 tools/make-art-index.py --pce                    # optional: the cover lists
+GEARGRAFX_SOURCE=~/Geargrafx SYSTEM=pce make             # -> dist/PPSA98643/, its zip, and TurboStation-PS5-v<version>.zip
 ```
 
-`tools/build-ymir.sh` builds Ymir's core from a copy of the checkout with `tools/ymir-mainline-ps5.patch` (what the PS5
-needs: no iconv, its own thread names), `tools/ymir-mainline-fixes.patch` (fixes to the emulation) and the commits in
-`tools/ymir-mainline-reverts.txt` undone. The libretro adapter is `cores/ymir/ymir_libretro.cpp`; `cores/ymir/test` is a
-PC test of it.
+`tools/build-geargrafx.sh` builds Geargrafx's own libretro core, unchanged, as one static archive whose symbols stay out
+of the interface's way; `tools/test-geargrafx.sh` tests it on a PC. Its own parts:
+`src/profiles/pce.h` (its name, title ID, folders and version), `src/ui/settings_pce.inc`
+(its settings), `src/ui/pce_saves.inc` (its Saves screen), `src/core/host.c` (Geargrafx's options, controllers and
+System Cards) and `systems/pce/` (its home screen art, case art, fonts and this README). `tools/make-turbostation-art.py`
+makes the icon, the home screen background and the no-cover picture from `systems/pce/art/`,
+`tools/make-turbostation-fonts.py` the themes' fonts.
 
 ## Credits
 
-- **YmirStation-PS5**: JJBurtenshaw.
-- **[Ymir](https://github.com/ymir-emu/Ymir)**, the Sega Saturn emulator: StrikerX3 and contributors.
-- **[YmirPS5](https://github.com/Wamphyre/YmirPS5)**, the PS5 port of Ymir that showed how to run it there: Wamphyre.
+- **TurboStation-PS5**: JJBurtenshaw.
+- **[Geargrafx](https://github.com/drhelius/Geargrafx)**, the PC Engine / TurboGrafx-16 emulator: Ignacio Sanchez
+  (drhelius) and contributors.
 - **[SwanStationPS5](https://github.com/darkxex/SwanStationPS5)**, the interface: AngelXex.
-- Everything else, with its licence: [`docs/THIRD-PARTY.txt`](docs/THIRD-PARTY.txt).
+- Everything else, with its licence: [`systems/pce/THIRD-PARTY.txt`](systems/pce/THIRD-PARTY.txt).
 
-**Made with AI.** YmirStation's changes to SwanStationPS5 were written with Anthropic's Claude, directed and tested on
-a PS5 by JJBurtenshaw. The logo was made with Recraft and the home screen background with ChatGPT.
+**Made with AI.** TurboStation's changes to SwanStationPS5 were written with Anthropic's Claude, directed and tested on
+a PS5 by JJBurtenshaw. The logo and the home screen background were made with AI image generation.
 
 ## Legal
 
-YmirStation is free software under the GNU General Public License v3 or later ([`LICENSE`](LICENSE)), as are Ymir and
-SwanStationPS5. It is not affiliated with Sega or Sony. Sega Saturn is a trademark of Sega; PlayStation and PS5 are
-trademarks of Sony Interactive Entertainment.
+TurboStation is free software under the GNU General Public License v3 or later ([`LICENSE`](LICENSE)), as are
+Geargrafx and SwanStationPS5. It is not affiliated with NEC, Hudson Soft, Konami or Sony. PC Engine, TurboGrafx,
+SuperGrafx and CD-ROM² are trademarks of their owners; PlayStation and PS5 are trademarks of Sony Interactive
+Entertainment.
