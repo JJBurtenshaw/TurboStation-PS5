@@ -28,9 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = "PPSA98510"
 
 
-SYSTEM = os.environ.get("SYSTEM", "saturn")  # the Station app being built (make SYSTEM=...): its profile
+SYSTEM = os.environ.get("SYSTEM", "stub")  # the Station app being built (make SYSTEM=...): its profile
 PROFILE = ROOT / "src/profiles" / f"{SYSTEM}.h"
-PARAM = ROOT / ("sce_sys/param.json" if SYSTEM == "saturn" else f"systems/{SYSTEM}/sce_sys/param.json")
+PARAM = ROOT / ("sce_sys/param.json" if SYSTEM == "stub" else f"systems/{SYSTEM}/sce_sys/param.json")
 
 
 def read_version():

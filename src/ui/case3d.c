@@ -2225,7 +2225,8 @@ static void box_cartridge(PlatTexture *cover, uint32_t tint, float mx, float my,
                 NULL, cx, cy, scale);
 }
 
-#define CART_FRONT 1.45f /* CycleStation: the cartridge in front of its opened box, this much over its own size */
+#define CART_FRONT 1.45f       /* CycleStation: the cartridge in front of its opened box, this much over its own size */
+#define CART_LAUNCH_GROW 0.08f /* and a launch makes it only a little larger again (a whole box's height already) */
 
 static void draw_box(PlatTexture *cover, uint32_t tint, float cx, float cy, float scale, bool reflection, float c,
                      float s)
@@ -2239,8 +2240,8 @@ static void draw_box(PlatTexture *cover, uint32_t tint, float cx, float cy, floa
             draw_contact_shadow(c, s, cx, cy, scale, alpha * floor_shadow_strength);
     }
     /* opened (Details) or launched: the cartridge rises out of the top (behind the box's front while it's still in),
-     * then comes down in front of the box, larger (CART_FRONT), all of it in sight; a launch then brings it nearer,
-     * larger still */
+     * then comes down in front of the box, larger (CART_FRONT), all of it in sight; a launch then brings it a little
+     * nearer (CART_LAUNCH_GROW) */
     float rise = 0.0f, fwd = 0.0f, near_t = 0.0f;
     if (launch_on)
     {
@@ -2256,7 +2257,7 @@ static void draw_box(PlatTexture *cover, uint32_t tint, float cx, float cy, floa
     float my = start_y + (end_y - start_y) * rise * rise * (3.0f - 2.0f * rise);
     my += (front_y - my) * fwd;
     const float mz = fwd * (bx_h * BOX_DEPTH * 0.5f + 14.0f) + near_t * 10.0f,
-                grow = (1.0f + (CART_FRONT - 1.0f) * fwd) * (1.0f + HUCARD_GROW * near_t);
+                grow = (1.0f + (CART_FRONT - 1.0f) * fwd) * (1.0f + CART_LAUNCH_GROW * near_t);
     const bool out = rise > 0.001f;
     const bool in_front = fwd > 0.0f;
     if (out && !in_front)

@@ -7,13 +7,14 @@ original art, so the shelf shows no PlayStation-era labels and no third-party ga
    down the spine, and a small ringed-planet mark (an original drawing) over a "YMIR" label on the other card;
  - the back cover (case_back.jpg): a dark slate sheet with the app's name and grey placeholder boxes;
  - the lid's back (case_lidback.png, and case_lidback_tall.png for the tall case), seen when a case opens: the
-   app's logo (tools/art/ymirstation-logo.png), "YmirStation" and the credits;
+   app's logo (systems/saturn/art/ymirstation-logo.png), "YmirStation" and the credits;
  - a tall case's sides (case_spine.png): white with six light grey diagonal stripes, the logo at the top and
    "YmirStation" in black down the middle;
  - the CD (case_disc.png): a silver hub and rim instead of black (its printed ring stays clear for the game's cover).
 
 The case's plastic, frame and tray are kept. The files keep their names, so any of them can be replaced by your own
-picture of the same size. Run from the repository (it overwrites the assets; running it again gives the same files):
+picture of the same size. YmirStation's go to systems/saturn/assets, over the top-level assets (StubStation's,
+the repository's own app, which --system stub writes). Run from the repository (running it again gives the same files):
 
   python3 tools/make-ymirstation-case-textures.py
 
@@ -56,7 +57,7 @@ SOURCE = ASSETS  # the textures repainted
 SYSTEM = sys.argv[sys.argv.index("--system") + 1] if "--system" in sys.argv[:-1] else "saturn"
 PCE = SYSTEM == "pce"
 OWN = SYSTEM != "saturn"  # another app's: its logo for the marks, jewel cases only
-LOGO = ROOT / "tools" / "art" / "ymirstation-logo.png"
+LOGO = ROOT / "systems" / "saturn" / "art" / "ymirstation-logo.png"
 if PCE:
     NAME = "TurboStation"
     CREDITS = ("TurboStation-PS5 by JJBurtenshaw", "Geargrafx by Ignacio Sanchez - interface by AngelXex")
@@ -70,8 +71,10 @@ elif OWN:
     CREDITS = (meta["credit1"], meta["credit2"])
     LABEL = meta["label"]
     LOGO = ROOT / "systems" / SYSTEM / "art" / meta["logo"]
-if OWN:
-    ASSETS = ROOT / "systems" / SYSTEM / "assets"
+# written to the system's own folder (systems/<system>/assets, over the top-level assets when it builds); StubStation's
+# are the top-level assets themselves (it is the repository's own app)
+ASSETS = ROOT / "assets" if SYSTEM == "stub" else ROOT / "systems" / SYSTEM / "assets"
+ASSETS.mkdir(parents=True, exist_ok=True)
 # a system whose profile keeps every game in a jewel case gets no tall case's pictures (src/profiles/<system>.h)
 PROFILE = ROOT / "src" / "profiles" / f"{SYSTEM}.h"
 JEWEL_ONLY = PROFILE.exists() and any(line.startswith("#define STATION_JEWEL_ONLY") for line in PROFILE.read_text().splitlines())
@@ -390,7 +393,7 @@ def back_sheet(img):
 
 
 def logo(size):
-    """The app's logo (tools/art/ymirstation-logo.png; TurboStation's systems/pce/art/turbostation-logo.png, made by
+    """The app's logo (systems/saturn/art/ymirstation-logo.png; TurboStation's systems/pce/art/turbostation-logo.png, made by
     tools/make-turbostation-art.py), `size` pixels wide, its transparency kept."""
     img = Image.open(LOGO).convert("RGBA")
     img = img.crop(img.getchannel("A").getbbox())
@@ -480,7 +483,7 @@ def dvd_spine():
 
 def disc():
     """The CD: its hub and its rim silver (the transparent printed ring, where the game's cover shows, is kept)."""
-    img = np.asarray(Image.open(ASSETS / "case_disc.png").convert("RGBA")).astype(np.float32)
+    img = np.asarray(Image.open(SOURCE / "case_disc.png").convert("RGBA")).astype(np.float32)
     size = img.shape[0]
     cx, cy = 513.5 * size / 1024, 512.6 * size / 1024
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
@@ -503,7 +506,7 @@ def disc():
     out = img.copy()
     tint = np.stack([level, level, level * 1.03], axis=-1)
     out[..., :3][paint] = np.clip(tint[paint], 0, 255)
-    Image.fromarray(out.astype(np.uint8), "RGBA").save(ASSETS / "case_disc.png", optimize=True)
+    Image.fromarray(out.astype(np.uint8), "RGBA").save(SOURCE / "case_disc.png", optimize=True)
 
 
 def main():
@@ -538,7 +541,8 @@ def main():
     if not OWN:
         spine()  # the tall case's sides
         disc()
-        names += ["case_lidback_tall.png", "case_spine.png", "case_disc.png"]
+        names += ["case_lidback_tall.png", "case_spine.png"]
+        print("wrote", SOURCE / "case_disc.png")  # the CD every app shares, in the top-level assets
     for name in names:
         print("wrote", ASSETS / name)
 

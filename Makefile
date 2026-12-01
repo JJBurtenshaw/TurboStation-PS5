@@ -7,11 +7,17 @@ SHELL := /bin/bash
 
 -include .env
 
-# Station: which system's app to build (its profile is src/profiles/<SYSTEM>.h): saturn, YmirStation with Ymir (the
-# default), or pce, TurboStation with Geargrafx. Each has its own title ID, data folder and sce_sys art.
-SYSTEM ?= saturn
+# Station: which system's app to build (its profile is src/profiles/<SYSTEM>.h): stub, StubStation with the test core
+# (the default: its sce_sys art, README and case art are the repository's own, at the top), saturn (YmirStation, Ymir),
+# pce (TurboStation, Geargrafx), md (MegaStation, BlastEm) or snes (CycleStation, bsnes), each in systems/<SYSTEM>/
+# with its own title ID, data folder, sce_sys art, README and case art (over the top-level assets).
+SYSTEM ?= stub
 ifeq ($(SYSTEM),saturn)
 STATION_DEFINITIONS :=
+APP_PARAM ?= systems/saturn/sce_sys/param.json
+APP_SCE_SYS ?= systems/saturn/sce_sys
+APP_ASSETS_OVERLAY ?= systems/saturn/assets
+APP_THIRD_PARTY ?= systems/saturn/THIRD-PARTY.txt
 else ifeq ($(SYSTEM),pce)
 STATION_DEFINITIONS := STATION_SYSTEM_PCE=1
 APP_CORE ?= geargrafx
@@ -21,8 +27,9 @@ else ifeq ($(SYSTEM),stub)
 # StubStation: the built-in test core (src/core/stub_core.c), no emulator to build
 STATION_DEFINITIONS := STATION_SYSTEM_STUB=1
 APP_CORE ?= stub
-APP_PARAM ?= systems/stub/sce_sys/param.json
-APP_SCE_SYS ?= systems/stub/sce_sys
+APP_PARAM ?= sce_sys/param.json
+APP_SCE_SYS ?= sce_sys
+APP_ASSETS_OVERLAY ?=
 else ifeq ($(SYSTEM),md)
 # MegaStation: BlastEm, the Mega Drive / Genesis and Sega CD emulator
 STATION_DEFINITIONS := STATION_SYSTEM_MD=1
@@ -73,7 +80,8 @@ APP_ASSETS_EXCLUDE ?= sbi_files cheats-index.txt chtdb-index.txt chtdb-patches-i
 	snes-bezels-index.txt snes-boxarts-index.txt snes-snaps-index.txt snes-titles-index.txt \
 	fonts/IBMPlexSans-400.ttf fonts/IBMPlexSans-600.ttf fonts/Fraunces-600.ttf fonts/WorkSans-400.ttf \
 	fonts/FiraSans-400.ttf fonts/FiraSans-600.ttf \
-	fonts/Roboto-400.ttf fonts/Roboto-600.ttf case_lidback_tall.png case_spine.png
+	fonts/Roboto-400.ttf fonts/Roboto-600.ttf case_lidback_tall.png case_spine.png \
+	case_dvd_spine.png case_cart_md.png case_cart_32x.png case_cart_snes.png case_cart_sfc.png
 # TurboStation's case art and its HuCard (tools/make-ymirstation-case-textures.py --system pce) and its theme fonts
 # (tools/make-turbostation-fonts.py), over the shared assets; YmirStation's theme fonts left out above
 APP_ASSETS_OVERLAY ?= systems/pce/assets
@@ -116,7 +124,8 @@ APP_ASSETS_EXCLUDE ?= sbi_files cheats-index.txt chtdb-index.txt chtdb-patches-i
 	pcecd-bezels-index.txt pcecd-boxarts-index.txt pcecd-snaps-index.txt pcecd-titles-index.txt \
 	sgx-bezels-index.txt sgx-boxarts-index.txt sgx-snaps-index.txt sgx-titles-index.txt \
 	snes-bezels-index.txt snes-boxarts-index.txt snes-snaps-index.txt snes-titles-index.txt \
-	fonts/IBMPlexSans-400.ttf fonts/IBMPlexSans-600.ttf fonts/Fraunces-600.ttf fonts/WorkSans-400.ttf
+	fonts/IBMPlexSans-400.ttf fonts/IBMPlexSans-600.ttf fonts/Fraunces-600.ttf fonts/WorkSans-400.ttf \
+	case_cart_snes.png case_cart_sfc.png
 # its case art (tall and jewel) and no-cover picture, over the shared assets
 APP_ASSETS_OVERLAY ?= systems/md/assets
 BLASTEM_SOURCE ?= third_party/blastem
@@ -136,7 +145,7 @@ APP_ASSETS_EXCLUDE ?= sbi_files cheats-index.txt chtdb-index.txt chtdb-patches-i
 	mdcd-bezels-index.txt mdcd-boxarts-index.txt mdcd-snaps-index.txt mdcd-titles-index.txt \
 	32x-bezels-index.txt 32x-boxarts-index.txt 32x-snaps-index.txt 32x-titles-index.txt \
 	fonts/IBMPlexSans-400.ttf fonts/IBMPlexSans-600.ttf fonts/Fraunces-600.ttf fonts/WorkSans-400.ttf \
-	case_lidback_tall.png case_spine.png
+	case_lidback_tall.png case_spine.png case_cart_md.png case_cart_32x.png
 APP_ASSETS_OVERLAY ?= systems/snes/assets
 BSNES_SOURCE ?= third_party/bsnes
 APP_CORE_LICENSES ?= $(BSNES_SOURCE)/LICENSE.txt:LICENSE-bsnes.txt $(BSNES_SOURCE)/GPLv3.txt:LICENSE-bsnes-GPLv3.txt
@@ -158,7 +167,8 @@ APP_ASSETS_EXCLUDE ?= sbi_files cheats-index.txt chtdb-index.txt chtdb-patches-i
 	mdcd-bezels-index.txt mdcd-boxarts-index.txt mdcd-snaps-index.txt mdcd-titles-index.txt \
 	32x-bezels-index.txt 32x-boxarts-index.txt 32x-snaps-index.txt 32x-titles-index.txt \
 	snes-bezels-index.txt snes-boxarts-index.txt snes-snaps-index.txt snes-titles-index.txt \
-	fonts/IBMPlexSans-400.ttf fonts/IBMPlexSans-600.ttf fonts/Fraunces-600.ttf fonts/WorkSans-400.ttf
+	fonts/IBMPlexSans-400.ttf fonts/IBMPlexSans-600.ttf fonts/Fraunces-600.ttf fonts/WorkSans-400.ttf \
+	case_dvd_spine.png case_cart_md.png case_cart_32x.png case_cart_snes.png case_cart_sfc.png
 # The licences of what is built in: Ymir (GPL-3.0) instead of SwanStation, which isn't
 YMIR_SOURCE ?= third_party/ymir
 APP_CORE_LICENSES ?= $(YMIR_SOURCE)/LICENSE:LICENSE-Ymir.txt

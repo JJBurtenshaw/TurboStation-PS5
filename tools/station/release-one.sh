@@ -5,24 +5,26 @@
 #
 #   SYSTEM=pce tools/station/release-one.sh
 #
-# YmirStation's repository is this checkout's branch itself (its README.md is the repository's). Each other app's main
-# branch is this branch plus one commit putting its README (systems/<system>/README.md) in place, kept in its own folder
-# beside this one (../<App>-repo, a git worktree on the branch <app>, lower case) so this checkout stays as it is.
+# StubStation's repository (JJBurtenshaw/StubStation-PS5) is this checkout's branch itself: the repository's own app, its
+# README.md the top-level one. Each other app's main branch is this branch plus one commit putting its README
+# (systems/<system>/README.md) in place, kept in its own folder beside this one (../<App>-repo, a git worktree on the
+# branch <app>, lower case) so this checkout stays as it is.
 #
 # Settings (environment variables, all optional):
-#   SYSTEM    saturn (default), pce, md, snes or stub
+#   SYSTEM    stub (default), saturn, pce, md or snes
 #   TS_DIR    the worktree of the app's branch                            (default: ../<App>-repo)
 #   TS_REPO   the GitHub repository                                       (default: JJBurtenshaw/<App>-PS5)
 #   PUBLIC=1  create the repository public (it is created private otherwise; change it later on GitHub)
 #   NO_RELEASE=1  the repository and its main branch only: no release published
-#   FORCE=1   YmirStation: replace GitHub's main with this branch when they have parted (the branch built again)
+#   FORCE=1   StubStation: replace GitHub's main with this branch when they have parted (history rewritten)
 #   KEEP_OLD=1    keep the older releases (they are deleted otherwise, with their tags, once the new one is published)
 #
 # Needs: gh, signed in (gh auth login), able to push (gh auth setup-git).
 set -euo pipefail
 push_force=()
 
-SYSTEM=${SYSTEM:-saturn}
+SYSTEM=${SYSTEM:-stub}
+BASE=stub # the repository's own app: its repository is this checkout's branch itself
 YS_DIR=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 
 step() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
@@ -41,9 +43,11 @@ profile=$(git show "$SRC:src/profiles/$SYSTEM.h" 2>/dev/null) || die "no src/pro
 field() { sed -n "s/^#define $1 \"\\([A-Za-z0-9._-]*\\)\".*/\\1/p" <<<"$profile" | head -n 1; }
 app=$(field SwanStationPS5_TITLE) version=$(field SwanStationPS5_VERSION) title_id=$(field SwanStationPS5_TITLE_ID)
 [[ -n $app && -n $version && -n $title_id ]] || die "no name, version or title ID in src/profiles/$SYSTEM.h"
-[[ $SYSTEM == saturn ]] || git cat-file -e "$SRC:systems/$SYSTEM/README.md" 2>/dev/null ||
+[[ $SYSTEM == "$BASE" ]] || git cat-file -e "$SRC:systems/$SYSTEM/README.md" 2>/dev/null ||
     die "no systems/$SYSTEM/README.md on the $SRC branch"
 branch=$(tr '[:upper:]' '[:lower:]' <<<"$app")
+[[ $SYSTEM == "$BASE" || $branch != "$SRC" ]] ||
+    die "this checkout's branch is called $SRC, the name $app's own branch takes: rename it (git branch -m $SRC main)"
 remote=$branch # the app's GitHub repository, as a remote of this checkout
 TS_DIR=${TS_DIR:-$(dirname "$YS_DIR")/$app-repo}
 TS_REPO=${TS_REPO:-JJBurtenshaw/$app-PS5}
@@ -53,8 +57,8 @@ unzip -l "$zip" | grep -q "$title_id/eboot.bin" || die "$zip doesn't hold $title
 echo "$app $version, $(basename "$zip") ($(du -h "$zip" | cut -f1)) -> $TS_REPO"
 
 # ---------------------------------------------------------------------------------------------------------------------
-if [[ $SYSTEM == saturn ]]; then
-    # YmirStation: its repository is this checkout's branch itself (its README.md is the repository's)
+if [[ $SYSTEM == "$BASE" ]]; then
+    # StubStation: its repository is this checkout's branch itself (its README.md is the repository's)
     step "The $SRC branch"
     TS_DIR=$YS_DIR
     branch=$SRC
@@ -63,7 +67,7 @@ if [[ $SYSTEM == saturn ]]; then
         if ! git merge-base --is-ancestor FETCH_HEAD "$SRC"; then
             # the branch built again from the patches (new commits for the same changes): FORCE=1 replaces GitHub's main
             [[ ${FORCE:-0} == 1 ]] ||
-                die "GitHub's main has commits the $SRC branch doesn't. If the branch was built again from the patches, FORCE=1 replaces GitHub's main with it (FORCE=1 tools/station/release.sh saturn); otherwise pull them first"
+                die "GitHub's main has commits the $SRC branch doesn't. If the branch was built again from the patches, FORCE=1 replaces GitHub's main with it (FORCE=1 tools/station/release.sh stub); otherwise pull them first"
             push_force=(--force)
             echo "FORCE=1: GitHub's main is replaced by the $SRC branch"
         fi
@@ -106,7 +110,7 @@ readme >README.md
 if ! git diff --quiet -- README.md; then
     git add README.md
     git "${git_id[@]}" commit --quiet -m "$app's README" \
-        -m "README.md is systems/$SYSTEM/README.md: this repository is $app's (YmirStation's README is in YmirStation-PS5)."
+        -m "README.md is systems/$SYSTEM/README.md: this repository is $app's (the source's own README is StubStation's, in StubStation-PS5)."
     echo "README.md: $app's"
 fi
 echo "$branch at $(git log -1 --format='%h %s')"
@@ -283,4 +287,4 @@ fi
 step "Done"
 echo "Repository: https://github.com/$TS_REPO"
 echo "Release:    https://github.com/$TS_REPO/releases/tag/$tag"
-[[ $SYSTEM == saturn ]] || echo "$YS_DIR is unchanged (still on $SRC); the $branch branch is checked out in $TS_DIR."
+[[ $SYSTEM == "$BASE" ]] || echo "$YS_DIR is unchanged (still on $SRC); the $branch branch is checked out in $TS_DIR."

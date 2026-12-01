@@ -2,11 +2,11 @@
 """YmirStation's own artwork, original placeholder pictures in place of SwanStationPS5's (its duck, its logo and the
 PlayStation logo of its "no cover" picture):
 
-  sce_sys/icon0.png                    the app's icon on the PS5 home screen (512x512, transparent around the
-                                       logo): YmirStation's logo, tools/art/ymirstation-logo.png (1024x1024)
-  (sce_sys/launch-background-source.png, the home screen's and launch screen's background, 3840x2160, is YmirStation's
+  systems/saturn/sce_sys/icon0.png     the app's icon on the PS5 home screen (512x512, transparent around the
+                                       logo): YmirStation's logo, systems/saturn/art/ymirstation-logo.png (1024x1024)
+  (systems/saturn/sce_sys/launch-background-source.png, the home screen's and launch screen's background, 3840x2160, is YmirStation's
   own artwork, not drawn here: tools/make_dds.py turns it into pic0.dds and pic1.dds)
-  assets/nocover.png                   the picture of a game whose cover hasn't come (500x500)
+  systems/saturn/assets/nocover.png    the picture of a game whose cover hasn't come (500x500)
 
 The others: a ringed planet (drawn here) and the app's name in Inter (assets/fonts, SIL OFL). Replace any of them with
 your own picture of the same size. Run from the repository, then tools/make_dds.py:
@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-LOGO = ROOT / "tools" / "art" / "ymirstation-logo.png"
+LOGO = ROOT / "systems" / "saturn" / "art" / "ymirstation-logo.png"
 FONT = ROOT / "assets" / "fonts" / "Inter-600.ttf"
 NAME = "YmirStation"
 
@@ -100,7 +100,7 @@ def text_size(draw, text, font):
 
 
 def icon():
-    """The logo (tools/art/ymirstation-logo.png, transparent) at 512x512. Shrunk with premultiplied alpha, so its
+    """The logo (systems/saturn/art/ymirstation-logo.png, transparent) at 512x512. Shrunk with premultiplied alpha, so its
     transparent pixels' colour doesn't fringe the edges."""
     return Image.open(LOGO).convert("RGBA").convert("RGBa").resize((512, 512), Image.LANCZOS).convert("RGBA")
 
@@ -117,9 +117,9 @@ def no_cover():
 
 
 def main():
-    icon().save(ROOT / "sce_sys" / "icon0.png", optimize=True)
-    no_cover().save(ROOT / "assets" / "nocover.png", optimize=True)
-    print("wrote sce_sys/icon0.png and assets/nocover.png")
+    icon().save(ROOT / "systems" / "saturn" / "sce_sys" / "icon0.png", optimize=True)
+    no_cover().save(ROOT / "systems" / "saturn" / "assets" / "nocover.png", optimize=True)
+    print("wrote systems/saturn/sce_sys/icon0.png and systems/saturn/assets/nocover.png")
 
 
 if __name__ == "__main__":

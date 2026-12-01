@@ -1,7 +1,9 @@
 # Making a Station app
 
-YmirStation (Saturn), TurboStation (PC Engine) and StubStation (the starter kit) are one program: SwanStationPS5's
-interface with one emulator per app, chosen when building. This guide takes a new system from nothing to a working app.
+StubStation (the test app), YmirStation (Saturn), TurboStation (PC Engine), MegaStation (Mega Drive) and CycleStation
+(Super Nintendo) are one program: SwanStationPS5's interface with one emulator per app, chosen when building.
+StubStation is the repository's own app (its README, `sce_sys/` and case art are the top-level ones, and
+`make` alone builds it); every other app has its folder in `systems/`. This guide takes a new system from nothing to a working app.
 MegaStation (`md`) is the example throughout.
 
 ## 1. How the apps are put together
@@ -14,7 +16,7 @@ MegaStation (`md`) is the example throughout.
 | `src/core/host.c` | runs the emulator's libretro core: its functions (`CoreApi`), options, controllers, BIOS, saves, states |
 | `src/ui/settings_<system>.inc` | the system's settings rows |
 | `src/config.c` | reads and writes the settings (`<App>.ini`) |
-| `systems/<system>/` | `sce_sys/` (param.json, icon, backgrounds), `assets/` (copied over `assets/`), `art/`, README, licences |
+| `systems/<system>/` | `sce_sys/` (param.json, icon, backgrounds), `assets/` (copied over `assets/`), `art/`, README, licences (StubStation's `sce_sys/`, `assets/` and README are the top-level ones) |
 | `src/core/stub_core.c` | the test core: the emulator until the real one is in |
 
 Code for one system only sits under its own `#if defined(STATION_<SYSTEM>)` (`STATION_PCE`, `SwanStationPS5_CORE_YMIR`
@@ -32,7 +34,7 @@ That gives an app that installs (`dist/PPSA98645/`), shows its own name, icon, b
 in `/data/MegaStation/`, and runs the test core. Pick a title ID nobody uses: YmirStation is PPSA98642, TurboStation
 PPSA98643, StubStation PPSA98644.
 
-The kit's scripts build and upload any system: `SYSTEM=md ./build-station.sh ./00*.patch && SYSTEM=md ./upload-station.sh`.
+`tools/station/` builds and uploads any system: `tools/station/build.sh md && tools/station/upload.sh md`.
 
 ## 3. The profile's switches
 
@@ -124,11 +126,12 @@ The emulator is a libretro core, compiled into the app (the PS5 can't load one a
 
 ## 6. Releasing
 
-`systems/<system>/README.md` becomes the repository's README. The kit's `release-station.sh` makes the repository
-(private), pushes the source with that README, and publishes a release with the zip:
+`systems/<system>/README.md` becomes the repository's README. `tools/station/release.sh` makes the repository
+(private), pushes the source with that README, and publishes a release with the zip (StubStation-PS5 is the source
+itself, with the top-level README):
 
 ```bash
-SYSTEM=md TS_REPO=JJBurtenshaw/MegaStation-PS5 ./release-station.sh
+tools/station/release.sh md
 ```
 
 Bump the version in the profile for each release; `contentVersion` in `param.json` follows it (`tools/make_release.py`).

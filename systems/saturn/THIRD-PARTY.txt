@@ -33,7 +33,7 @@ rcheevos (RetroAchievements)
 SDL 2 - zlib License - https://www.libsdl.org
 Fonts in assets/fonts - SIL Open Font License 1.1 (notices beside them): Montserrat, Fira Sans, DM Sans,
   Roboto, Noto Sans JP, IBM Plex Mono; Tabler Icons - MIT License
-YmirStation's logo (sce_sys/icon0.png, tools/art/ymirstation-logo.png): made with Recraft (AI image generation)
+YmirStation's logo (sce_sys/icon0.png, systems/saturn/art/ymirstation-logo.png): made with Recraft (AI image generation)
 YmirStation's home screen background (sce_sys/launch-background-source.png, pic0.dds, pic1.dds): made with ChatGPT
   (AI image generation)
 3D case model: "Hypnagogia Boundless Dreams Jewel Case" by sodaraptor, CC BY 4.0

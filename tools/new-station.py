@@ -90,7 +90,7 @@ def main():
         ('#define STATION_SYSTEM_NAME "Stub"', f'#define STATION_SYSTEM_NAME "{name.replace("Station", "") or name}"'),
         ('#define STATION_USB_FOLDER "stub"', f'#define STATION_USB_FOLDER "{usb}"'),
         ('/mnt/usb0/stub...', f'/mnt/usb0/{usb}...'),
-        ('systems/stub/sce_sys', f'systems/{system}/sce_sys'),
+        ('also in sce_sys/param.json', f'also in systems/{system}/sce_sys/param.json'),
         ('as cartridges (\';\' between several) */', 'as cartridges (\';\' between several): TODO, the system\'s */'),
         ('#define STATION_ART_PREFIX "stub"', f'#define STATION_ART_PREFIX "{system}"'),
         ('"settings_stub.inc"', f'"settings_{system}.inc"'),
@@ -114,7 +114,7 @@ def main():
         f"# {name}'s own details, read by tools/make-station-art.py and tools/make-ymirstation-case-textures.py --system {system}\n"
         f"name={name}\ntitle_id={title_id}\nlabel={system.upper()[:5]}\ncredit1={name}-PS5 by JJBurtenshaw\n"
         f"credit2=the Station interface by AngelXex\nlogo=station-logo.png\naccent=#{args.accent.lstrip('#').lower()}\n")
-    param = json.loads((ROOT / "systems" / "stub" / "sce_sys" / "param.json").read_text())
+    param = json.loads((ROOT / "sce_sys" / "param.json").read_text())  # StubStation's
     content_name = re.sub(r"[^A-Z0-9]", "", name.upper())[:16].ljust(16, "0")
     param.update(conceptId=title_id[4:], titleId=title_id, contentId=f"IV0000-{title_id}_00-{content_name}",
                  contentVersion="00.001.000")

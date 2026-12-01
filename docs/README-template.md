@@ -117,7 +117,7 @@ git submodule update --init third_party/swanstation      # its libretro headers
 SYSTEM=stub make                                         # -> dist/PPSA98644/, its zip, and StubStation-PS5-v<version>.zip
 ```
 
-No emulator is downloaded: the test core is part of the app. The same tree builds YmirStation (`make`, with
+No emulator is downloaded: the test core is part of the app. The same tree builds YmirStation (`SYSTEM=saturn make`, with
 [Ymir](https://github.com/ymir-emu/Ymir) in `YMIR_SOURCE`) and TurboStation (`SYSTEM=pce make`, with
 [Geargrafx](https://github.com/drhelius/Geargrafx) in `GEARGRAFX_SOURCE`).
 

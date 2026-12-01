@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds every Station app from this checkout, one after another, and lists their release zips at the end.
 #
-#   tools/station/build.sh              # YmirStation, TurboStation, MegaStation, CycleStation, StubStation
+#   tools/station/build.sh              # StubStation, YmirStation, TurboStation, MegaStation, CycleStation
 #   tools/station/build.sh md snes      # only the systems named (saturn, pce, md, snes, stub)
 #
 # The settings of tools/station/build-one.sh apply (YMIR_SOURCE, BLASTEM_SOURCE and the rest).
@@ -11,7 +11,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(git -C "$here" rev-parse --show-toplevel)
 systems=("$@")
-[[ ${#systems[@]} -gt 0 ]] || systems=(saturn pce md snes stub)
+[[ ${#systems[@]} -gt 0 ]] || systems=(stub saturn pce md snes)
 zips=()
 for s in "${systems[@]}"; do
     printf '\n\033[1m######## %s ########\033[0m\n' "$s"

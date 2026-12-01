@@ -107,8 +107,11 @@ def main():
     accent = hex_rgb(meta.get("accent", "#4fa3ff"))
     name = meta["name"]
     base = ROOT / "systems" / system
-    for sub in ("art", "sce_sys", "assets"):
-        (base / sub).mkdir(parents=True, exist_ok=True)
+    # StubStation, the repository's own app: its sce_sys pictures and no-cover picture are the top-level ones
+    sce = ROOT / "sce_sys" if system == "stub" else base / "sce_sys"
+    assets = ROOT / "assets" if system == "stub" else base / "assets"
+    for d in (base / "art", sce, assets):
+        d.mkdir(parents=True, exist_ok=True)
 
     source = base / "art" / (name.lower() + "-logo-source.png")
     own = source.exists()
@@ -127,7 +130,7 @@ def main():
         f = ImageFont.truetype(str(FONT), 52)
         l, t, r, b = f.getbbox(name)
         d.text(((512 - (r - l)) / 2 - l, 420 - t), name, font=f, fill=(245, 247, 250))
-    icon.save(base / "sce_sys" / "icon0.png", optimize=True)
+    icon.save(sce / "icon0.png", optimize=True)
 
     # the app's own background (art/<name>-background-source.png, 16:9) in place of the drawn one
     back_source = base / "art" / (name.lower() + "-background-source.png")
@@ -146,15 +149,15 @@ def main():
     f = ImageFont.truetype(str(FONT), 40)
     l, t, r, b = f.getbbox("No cover")
     d.text(((500 - (r - l)) / 2 - l, 385 - t), "No cover", font=f, fill=(226, 230, 238))
-    no.convert("RGB").save(base / "assets" / "nocover.png", optimize=True)
+    no.convert("RGB").save(assets / "nocover.png", optimize=True)
 
     big = Path(tempfile.mkdtemp()) / "background.png"
     back.save(big)
-    subprocess.run([sys.executable, str(ROOT / "tools" / "make_dds.py"), str(big), str(base / "sce_sys" / "pic0.dds"),
-                    str(big), str(base / "sce_sys" / "pic1.dds")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "make_dds.py"), str(big), str(sce / "pic0.dds"),
+                    str(big), str(sce / "pic1.dds")], check=True)
     big.unlink()
-    print("wrote", base / "art" / meta.get("logo", "station-logo.png"), base / "sce_sys" / "icon0.png",
-          base / "sce_sys" / "pic0.dds", base / "sce_sys" / "pic1.dds", base / "assets" / "nocover.png")
+    print("wrote", base / "art" / meta.get("logo", "station-logo.png"), sce / "icon0.png",
+          sce / "pic0.dds", sce / "pic1.dds", assets / "nocover.png")
 
 
 if __name__ == "__main__":

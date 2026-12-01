@@ -397,7 +397,7 @@ fi
 # name it takes.
 mkdir -p "$app/licenses"
 # the app's own list (TurboStation: systems/pce/THIRD-PARTY.txt; Makefile, APP_THIRD_PARTY)
-third_party=${APP_THIRD_PARTY:-docs/THIRD-PARTY.txt}
+third_party=${APP_THIRD_PARTY:-systems/stub/THIRD-PARTY.txt}
 [[ $third_party =~ ^[A-Za-z0-9_./-]+$ && $third_party != *..* && -f $root/$third_party ]] || {
     echo "invalid third-party notice: $third_party" >&2
     exit 2
@@ -452,7 +452,7 @@ printf '==> [zip] Archiving the application folder\n'
 (cd "$dist" && python3 -m zipfile -c "$title_id.zip" "$title_id")
 # the same zip under a name for a release download: <title>-PS5-v<version>.zip (the folder inside stays $title_id)
 release_zip=""
-app_header="$root/src/profiles/${SYSTEM:-saturn}.h" # the system's profile (make SYSTEM=...)
+app_header="$root/src/profiles/${SYSTEM:-stub}.h" # the system's profile (make SYSTEM=...)
 if [[ -f $app_header ]]; then
     app_title=$(sed -n 's/^#define SwanStationPS5_TITLE "\([A-Za-z0-9._-]*\)".*/\1/p' "$app_header" | head -n 1)
     app_version=$(sed -n 's/^#define SwanStationPS5_VERSION "\([A-Za-z0-9._-]*\)".*/\1/p' "$app_header" | head -n 1)
@@ -464,7 +464,7 @@ fi
 # a system's own test games (StubStation's) go in its release zip beside the app folder, in test-games/: the in-app
 # updater installs only what is inside the app folder, so they change nothing there
 add_test_games() {
-    local games="$root/systems/${SYSTEM:-saturn}/test-games"
+    local games="$root/systems/${SYSTEM:-stub}/test-games"
     [[ -n $1 && -f $1 && -d $games ]] || return 0
     python3 - "$1" "$games" <<'PY'
 import sys, zipfile

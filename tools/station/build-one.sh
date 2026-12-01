@@ -5,7 +5,7 @@
 #   SYSTEM=pce tools/station/build-one.sh
 #
 # Settings (environment variables, all optional):
-#   SYSTEM       saturn (YmirStation, the default), pce (TurboStation), md (MegaStation), snes (CycleStation), stub
+#   SYSTEM       stub (StubStation, the default), saturn (YmirStation), pce (TurboStation), md (MegaStation), snes (CycleStation)
 #   YMIR_SOURCE  YmirStation: a checkout of Ymir, cloned there if missing                 (default: ~/Ymir)
 #   YMIR_COMMIT  the Ymir commit to build (default: the one the app is tested on); "current": as checked out
 #   SATURN_BIOS  a folder holding your Saturn BIOS, with SATURN_GAME a disc image: also build and run the PC test of the
@@ -29,7 +29,7 @@ YMIR_SOURCE=${YMIR_SOURCE:-$HOME/Ymir}
 # The Ymir commit YmirStation is built and tested on: the build checks it out in YMIR_SOURCE (a newer mainline commit
 # can break games, as fd3e4398 did). YMIR_COMMIT=current builds whatever is checked out there.
 YMIR_COMMIT=${YMIR_COMMIT:-54e7e6ab}
-SYSTEM=${SYSTEM:-saturn}
+SYSTEM=${SYSTEM:-stub}
 GEARGRAFX_SOURCE=${GEARGRAFX_SOURCE:-$HOME/Geargrafx}
 GEARGRAFX_COMMIT=${GEARGRAFX_COMMIT:-1.8.9}
 BLASTEM_SOURCE=${BLASTEM_SOURCE:-$HOME/BlastEm}
