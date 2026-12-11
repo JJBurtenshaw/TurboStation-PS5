@@ -229,7 +229,7 @@ Each runs from the checkout and starts with `cd ~/StubStation`. All of them are 
 | --- | --- | --- | --- | --- | --- |
 | StubStation | `stub` | PPSA98644 | 1.1.0 | `systems/stub/` | JJBurtenshaw/StubStation-PS5 (the `station` branch) |
 | YmirStation | `saturn` | PPSA98642 | 1.1.0 | `systems/saturn/` | JJBurtenshaw/YmirStation-PS5 |
-| TurboStation | `pce` | PPSA98643 | 1.1.0 | `systems/pce/` | JJBurtenshaw/TurboStation-PS5 |
+| TurboStation | `pce` | PPSA98643 | 1.1.1 | `systems/pce/` | JJBurtenshaw/TurboStation-PS5 |
 | MegaStation | `md` | PPSA98645 | 1.1.1 | `systems/md/` | JJBurtenshaw/MegaStation-PS5 |
 | CycleStation | `snes` | PPSA98646 | 1.1.0 | `systems/snes/` | JJBurtenshaw/CycleStation-PS5 |
 | RedStation | `vb` | PPSA98647 | 1.0.0 | `systems/vb/` | JJBurtenshaw/RedStation-PS5 (`PUBLIC=1` the first time: `tools/station/release-one.sh` makes it) |
