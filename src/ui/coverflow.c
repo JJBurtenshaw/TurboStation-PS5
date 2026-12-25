@@ -2850,6 +2850,52 @@ static void picker_draw(void)
                                   : "Images from " SwanStationPS5_DATA_ROOT "/covers/ and the game's folder. Named like the game, they are used without picking."));
 }
 
+#if defined(STATION_SUPERMODEL) || defined(STATION_SPLASH)
+/* the splash as the app opens: every arcade app's, and any other whose profile defines STATION_SPLASH (RedStation, CycleStation) */
+#if !defined(STATION_ARCADE_SYSTEMS)
+#define STATION_ARCADE_SYSTEMS "Sega Model 1, Model 2, Model 3 and System 32" /* (the profile's, under the logo) */
+#endif
+#if !defined(STATION_SPLASH_LINE)
+#define STATION_SPLASH_LINE STATION_ARCADE_SYSTEMS
+#endif
+/* The app's wide logo (assets/logo.png) and the line of its systems under it, on the splash: centred on the screen
+ * (NaomiStation: its wordmark, where its launch screen, sce_sys/pic1.dds, has it). false when the app has no
+ * logo. rise: the splash's lift as it comes in (0 to 1). */
+static bool draw_app_logo(float alpha, float rise)
+{
+    static PlatTexture *logo;
+    static bool logo_tried;
+    if (!logo_tried)
+    {
+        logo_tried = true;
+        char path[SwanStationPS5_PATH_MAX];
+        plat_asset_path(path, sizeof(path), "logo.png");
+        int lw, lh, ln;
+        uint8_t *rgba = stbi_load(path, &lw, &lh, &ln, 4);
+        if (rgba)
+        {
+            logo = plat_texture_create(rgba, lw, lh, true);
+            stbi_image_free(rgba);
+        }
+    }
+    if (!logo)
+        return false;
+    int lw = 1, lh = 1;
+    plat_texture_size(logo, &lw, &lh);
+#if defined(STATION_NAOMI)
+    const float w = fminf(1100.0f, plat_width() * 0.6f), h = w * lh / lw;
+    const float top = plat_height() * 0.5f - (h + 54.0f) * 0.5f + 12.0f * rise; /* the logo and its line, centred */
+#else
+    const float h = fminf(fminf(plat_height() * 0.6f, 680.0f), plat_width() * 0.7f * lh / lw), w = h * lw / lh;
+    const float top = plat_height() * 0.5f - h * 0.5f - 40.0f + 12.0f * rise;
+#endif
+    plat_draw_texture(logo, CENTER_X - w * 0.5f, top, w, h, argb_alpha(0xffffffffu, alpha), true);
+    text_draw(CENTER_X, top + h + 28, 26, FONT_REGULAR, argb_alpha(TH_TEXT_DIM, alpha), ALIGN_CENTER,
+              tr(STATION_SPLASH_LINE));
+    return true;
+}
+#endif
+
 /* ---------------------------------------------------------------- grid layout */
 
 #define GRID_COLS 5
@@ -4296,7 +4342,7 @@ void shelf_screen(uint32_t pressed)
         draw_rrect(x + 32, y + 56, w - 64, 12, 6, TH_DIVIDER);
         draw_rrect(x + 32, y + 56, fmaxf(12.0f, (w - 64) * fminf(S.quit_hold / QUIT_HOLD, 1.0f)), 12, 6, TH_DANGER);
     }
-#if defined(STATION_SUPERMODEL)
+#if defined(STATION_SUPERMODEL) || defined(STATION_SPLASH)
     /* once, as the app opens: the name in the theme's colours over its background, fading out onto the shelf */
     {
         static float splash = SPLASH_TIME;
@@ -4324,39 +4370,14 @@ void shelf_screen(uint32_t pressed)
                 plat_draw_texture(backdrop, 0, 0, plat_width(), plat_height(), argb_alpha(0xffffffffu, a), true);
             else
                 draw_rect(0, 0, plat_width(), plat_height(), argb_alpha(TH_BG | 0xff000000u, a));
-            /* the app's wide logo (assets/logo.png, from Supermodel's build; its glow fades into the background), else its name */
-            static PlatTexture *logo;
-            static bool logo_tried;
-            if (!logo_tried)
-            {
-                logo_tried = true;
-                char path[SwanStationPS5_PATH_MAX];
-                plat_asset_path(path, sizeof(path), "logo.png");
-                int lw, lh, ln;
-                uint8_t *rgba = stbi_load(path, &lw, &lh, &ln, 4);
-                if (rgba)
-                {
-                    logo = plat_texture_create(rgba, lw, lh, true);
-                    stbi_image_free(rgba);
-                }
-            }
-            if (logo)
-            {
-                int lw = 1, lh = 1;
-                plat_texture_size(logo, &lw, &lh);
-                const float h = fminf(fminf(plat_height() * 0.6f, 680.0f), plat_width() * 0.7f * lh / lw), w = h * lw / lh;
-                const float top = plat_height() * 0.5f - h * 0.5f - 40.0f + 12.0f * rise;
-                plat_draw_texture(logo, CENTER_X - w * 0.5f, top, w, h, argb_alpha(0xffffffffu, a), true);
-                text_draw(CENTER_X, top + h + 28, 26, FONT_REGULAR, argb_alpha(TH_TEXT_DIM, a), ALIGN_CENTER,
-                          tr("Sega Model 1, Model 2, Model 3 and System 32"));
-            }
-            else
+            /* the app's wide logo (assets/logo.png: Supermodel's build's, NaomiStation's, RedStation's and CycleStation's wordmarks), else its name */
+            if (!draw_app_logo(a, rise))
             {
                 const float cy = plat_height() * 0.5f - 60.0f + 12.0f * rise;
                 text_draw(CENTER_X, cy, 96, FONT_BOLD, argb_alpha(TH_TEXT, a), ALIGN_CENTER, SwanStationPS5_TITLE);
                 draw_rrect(CENTER_X - 90, cy + 128, 180, 6, 3, argb_alpha(TH_FOCUS, a));
                 text_draw(CENTER_X, cy + 156, 26, FONT_REGULAR, argb_alpha(TH_TEXT_DIM, a), ALIGN_CENTER,
-                          tr("Sega Model 1, Model 2, Model 3 and System 32"));
+                          tr(STATION_SPLASH_LINE));
             }
             splash -= fminf(app.dt, 0.05f); /* (a long first frame doesn't skip it) */
         }
